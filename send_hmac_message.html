@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html><head><title>HMAC xabar yuborish</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+<div class="container">
+    <h2>📨 HMAC bilan xabar yuborish</h2>
+    <div class="alert-info">Xabar yaxlitligi HMAC bilan himoya qilinadi.</div>
+    <form method="post">
+        <input name="to_user" placeholder="Qabul qiluvchi username" required>
+        <textarea name="content" rows="4" placeholder="Xabar matni" required></textarea>
+        <button type="submit">Yuborish</button>
+    </form>
+    <a href="/dashboard" class="link">⬅️ Orqaga</a>
+</div>
+</body></html>

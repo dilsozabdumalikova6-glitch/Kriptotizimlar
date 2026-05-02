@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html><head><title>Admin: Foydalanuvchilar</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+<div class="container">
+    <h2>👑 Foydalanuvchilar</h2>
+    <table class="user-table">
+        <tr><th>ID</th><th>Username</th><th>Rol</th><th>Yaratilgan</th><th>Amallar</th></tr>
+        {% for user in users %}
+        <tr>
+            <td>{{ user.id }}</td>
+            <td>{{ user.username }}</td>
+            <td>{{ user.role }}</td>
+            <td>{{ user.created_at[:19] if user.created_at else '-' }}</td>
+            <td>
+                {% if user.username != 'admin' %}
+                <a href="{{ url_for('change_role', user_id=user.id) }}" class="btn-small">🔄 Rol</a>
+                <a href="{{ url_for('admin_reset_password', user_id=user.id) }}" class="btn-small">🔑 Parol</a>
+                <a href="{{ url_for('admin_clear_user_docs', user_id=user.id) }}" class="btn-small" onclick="return confirm('Barcha hujjatlar o‘chirilsinmi?')">🗑️ Hujjatlar</a>
+                <a href="{{ url_for('delete_user', user_id=user.id) }}" class="btn-small" onclick="return confirm('Foydalanuvchi o‘chirilsinmi?')">🗑️ O‘chirish</a>
+                {% else %}
+                <span class="btn-small disabled">🚫 Admin</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+    <div style="margin-top: 20px;">
+        <a href="{{ url_for('admin_clear_audit') }}" class="btn" onclick="return confirm('Audit jurnali tozalansinmi?')" style="background:#dc3545;">🗑️ Audit jurnalini tozalash</a>
+        <a href="{{ url_for('admin_stats') }}" class="btn" style="background:#17a2b8;">📊 Statistika</a>
+    </div>
+    <a href="{{ url_for('dashboard') }}" class="link-back">⬅️ Dashboard</a>
+</div>
+</body></html>

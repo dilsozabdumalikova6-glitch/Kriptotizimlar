@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html><head><title>AES demo</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body><div class="container">
+    <h2>🔒 AES-256 demo</h2>
+    <form method="post">
+        <input name="key" placeholder="Kalit (32 bayt)" value="abcdefghijklmnopqrstuvwxyz123456" required>
+        <textarea name="text" placeholder="Matn" required></textarea>
+        <button type="submit" name="encrypt">Shifrlash</button>
+        <button type="submit" name="decrypt">Deshifrlash</button>
+    </form>
+    {% if encrypted %}<div class="alert-info">Shifrlangan: <code>{{ encrypted }}</code></div>{% endif %}
+    {% if decrypted %}<div class="alert-info">Deshifrlangan: <code>{{ decrypted }}</code></div>{% endif %}
+    <a href="/dashboard" class="link">⬅️ Orqaga</a>
+</div></body></html>

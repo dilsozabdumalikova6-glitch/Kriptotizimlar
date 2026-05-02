@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html><head><title>Dashboard</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+<div class="container">
+    <h2>📊 Dashboard</h2>
+    <p><span class="badge badge-{{ role }}">{{ role.upper() }}</span> 👋 {{ username }}</p>
+    <div class="grid">
+        <a href="/upload" class="card">📁 Hujjat yuklash (Shamir)</a>
+        <a href="/my_documents" class="card">📂 Mening hujjatlarim</a>
+        <a href="/send_hmac_message" class="card">📨 HMAC xabar yuborish</a>
+        <a href="/send_rsa_message" class="card">✍️ RSA imzoli xabar</a>
+        <a href="/view_messages" class="card">📥 Xabarlarni ko'rish</a>
+        <a href="/demo/hmac" class="card">🔐 HMAC demo</a>
+        <a href="/demo/rsa" class="card">✍️ RSA demo</a>
+        <a href="/demo/aes" class="card">🔒 AES demo</a>
+        <a href="/demo/crypto" class="card">🔐 HMAC + RSA birgalikda</a>
+        {% if role == 'admin' %}
+        <a href="/admin/users" class="card">👑 Foydalanuvchilar</a>
+        <a href="/admin/audit" class="card">📋 Audit jurnali</a>
+        {% endif %}
+        <a href="/logout" class="card">🚪 Chiqish</a>
+    </div>
+</div>
+</body></html>

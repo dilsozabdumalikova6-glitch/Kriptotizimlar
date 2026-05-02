@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html><head><title>Statistika</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+<div class="container">
+    <h2>📊 Tizim statistikasi</h2>
+    <ul>
+        <li>👥 Foydalanuvchilar soni: <strong>{{ users_count }}</strong></li>
+        <li>📁 Hujjatlar soni: <strong>{{ docs_count }}</strong></li>
+        <li>💬 Xabarlar soni: <strong>{{ messages_count }}</strong></li>
+    </ul>
+    <a href="{{ url_for('admin_users') }}" class="link">⬅️ Admin panelga qaytish</a>
+</div>
+</body></html>

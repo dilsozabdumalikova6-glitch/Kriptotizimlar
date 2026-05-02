@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html><head><title>Hujjat yuklash</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body><div class="container">
+    <h2>📁 Hujjatni shifrlab yuklash</h2>
+    <form method="post" enctype="multipart/form-data">
+        <input type="file" name="file" required>
+        <input type="number" name="secret" placeholder="Maxfiy sir (son)" required>
+        <input type="email" name="email1" placeholder="Email 1" required>
+        <input type="email" name="email2" placeholder="Email 2" required>
+        <input type="email" name="email3" placeholder="Email 3" required>
+        <button type="submit">Yuklash va ulushlarni yuborish</button>
+    </form>
+    {% if error %}<div class="alert-error">{{ error }}</div>{% endif %}
+    <a href="/dashboard" class="link">⬅️ Orqaga</a>
+</div></body></html>

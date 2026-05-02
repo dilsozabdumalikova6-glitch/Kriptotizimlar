@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html><head><title>RSA imzoli xabar</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+<div class="container">
+    <h2>✍️ RSA imzoli xabar yuborish</h2>
+    <div class="alert-info">Xabar server yopiq kaliti bilan imzolanadi. Qabul qiluvchi imzoni tekshirib, haqiqiyligiga ishonch hosil qiladi.</div>
+    <form method="post">
+        <input name="to_user" placeholder="Qabul qiluvchi username" required>
+        <textarea name="content" rows="4" placeholder="Xabar matni" required></textarea>
+        <button type="submit">Yuborish</button>
+    </form>
+    <a href="/dashboard" class="link">⬅️ Orqaga</a>
+</div>
+</body></html>

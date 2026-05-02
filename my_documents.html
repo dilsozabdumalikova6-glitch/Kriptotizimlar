@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html><head><title>Mening hujjatlarim</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+<div class="container">
+    <h2>📂 Shifrlangan hujjatlar</h2>
+    {% for doc in docs %}
+    <div class="message-card">
+        <strong>{{ doc.filename }}</strong> 
+        ({{ doc.created_at[:19] if doc.created_at else 'Vaqt yo‘q' }})
+        <a href="/open/{{ doc.id }}" style="float:right;" class="link">🔓 Ochish</a>
+    </div>
+    {% else %}
+    <div class="alert-info">📭 Hujjatlar yo‘q.</div>
+    {% endfor %}
+    <a href="/dashboard" class="link">⬅️ Orqaga</a>
+</div>
+</body></html>

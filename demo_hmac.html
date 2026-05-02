@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html><head><title>HMAC demo</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body><div class="container">
+    <h2>🔐 HMAC-SHA256 demo</h2>
+    <form method="post">
+        <textarea name="message" placeholder="Xabar" required></textarea>
+        <input name="key" placeholder="Kalit (ixtiyoriy)" value="secret">
+        <button type="submit">HMAC hisoblash</button>
+    </form>
+    {% if result %}
+    <div class="alert-info">HMAC: <code>{{ result }}</code></div>
+    {% endif %}
+    <a href="/dashboard" class="link">⬅️ Orqaga</a>
+</div></body></html>

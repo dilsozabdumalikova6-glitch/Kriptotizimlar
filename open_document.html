@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html><head><title>Hujjatni ochish</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body><div class="container">
+    <h2>🔓 "{{ doc.filename }}" hujjatini ochish</h2>
+    <div class="alert-info">Ikkita ulushni kiriting (x1,y1) va (x2,y2). Ulushlarni email orqali olasiz.</div>
+    <form method="post">
+        <input name="x1" placeholder="x1" required><input name="y1" placeholder="y1" required><br>
+        <input name="x2" placeholder="x2" required><input name="y2" placeholder="y2" required><br>
+        <button type="submit">Tasdiqlash va ochish</button>
+    </form>
+    {% if error %}<div class="alert-error">{{ error }}</div>{% endif %}
+    <a href="/my_documents" class="link">⬅️ Orqaga</a>
+</div></body></html>

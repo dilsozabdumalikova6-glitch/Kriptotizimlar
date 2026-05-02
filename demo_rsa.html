@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html><head><title>RSA demo</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body><div class="container">
+    <h2>✍️ RSA imzo demo</h2>
+    <form method="post">
+        <textarea name="message" placeholder="Xabar" required></textarea>
+        <button type="submit" name="sign">Imzolash</button>
+    </form>
+    {% if sig %}<div class="alert-info">Imzo: <code>{{ sig }}</code></div>{% endif %}
+    <hr>
+    <form method="post">
+        <textarea name="message" placeholder="Xabar" required></textarea>
+        <textarea name="signature" placeholder="Imzo" required></textarea>
+        <button type="submit" name="verify">Tekshirish</button>
+    </form> 
+    {% if valid is not none %}
+    <div class="alert-{{ 'success' if valid else 'error' }}">{% if valid %}✅ Imzo to‘g‘ri{% else %}❌ Imzo noto‘g‘ri{% endif %}</div>
+    {% endif %}
+    <a href="/dashboard" class="link">⬅️ Orqaga</a>
+</div></body></html>

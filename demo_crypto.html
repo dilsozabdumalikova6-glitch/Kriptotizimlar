@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html><head><title>HMAC + RSA birgalikda</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+<div class="container">
+    <h2>🔐 HMAC + RSA bir sahifada</h2>
+    <div class="alert-info">
+        HMAC – xabar yaxlitligi va haqiqiyligi.<br>
+        RSA imzo – mualliflikni isbotlash.
+    </div>
+
+    <h3>1️⃣ Xabar yozing va imzolarni yarating</h3>
+    <form method="post">
+        <textarea name="message" rows="3" placeholder="Xabar matni" required>{{ original_msg }}</textarea>
+        <button type="submit" name="action" value="generate">HMAC + RSA imzo yaratish</button>
+    </form>
+
+    {% if hmac_val and rsa_sig %}
+    <div class="alert-success">
+        <strong>✅ Yaratilgan HMAC:</strong> <code>{{ hmac_val }}</code><br>
+        <strong>✅ Yaratilgan RSA imzo:</strong> <code>{{ rsa_sig[:80] }}...</code>
+    </div>
+
+    <hr>
+    <h3>2️⃣ Xabarni tekshirish (o‘zgartirish yoki buzish)</h3>
+    <form method="post">
+        <input type="hidden" name="original_msg" value="{{ original_msg }}">
+        <input type="hidden" name="hmac_value" value="{{ hmac_val }}">
+        <input type="hidden" name="rsa_signature" value="{{ rsa_sig }}">
+        <label>Xabar matnini o‘zgartiring (yoki o‘zgarishsiz qoldiring):</label>
+        <textarea name="modified_msg" rows="3" placeholder="Xabar matni">{{ original_msg }}</textarea>
+        <button type="submit" name="action" value="verify">HMAC va RSA imzoni tekshirish</button>
+    </form>
+    {% endif %}
+
+    {% if result %}
+    <div class="alert-{{ 'success' if '✅' in result else 'error' }}">
+        {{ result|safe }}
+    </div>
+    {% endif %}
+
+    <a href="/dashboard" class="link">⬅️ Dashboardga qaytish</a>
+</div>
+</body></html>

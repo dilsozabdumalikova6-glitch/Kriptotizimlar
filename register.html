@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html><head><title>Ro'yxatdan o'tish</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body><div class="container">
+    <h2>📝 Ro'yxatdan o'tish</h2>
+    <form method="post">
+        <input name="username" placeholder="Username" required>
+        <input type="password" name="password" placeholder="Parol" required>
+        <button type="submit">Ro'yxatdan o'tish</button>
+    </form>
+    {% if error %}<div class="alert-error">{{ error|safe }}</div>{% endif %}
+    <a href="/login" class="link">Tizimga kirish</a>
+</div></body></html>
